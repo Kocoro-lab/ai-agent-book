@@ -268,8 +268,8 @@ def create_ga4_tool_functions(property_id: str, credentials_path: str):
 context = {
     "role": "data_analytics",
     "prompt_params": {
-        "profile_id": "49598h6e",
-        "aid": "7b71d2aa-dc0d-4179-96c0-27330587fb50",
+        "profile_id": "abc12345",
+        "aid": "123e4567-e89b-12d3-a456-426614174000",
         "current_date": "2026-01-03",
     }
 }
@@ -292,8 +292,8 @@ def render_system_prompt(prompt: str, context: Dict) -> str:
 
 ```
 # Setup
-profile_id: 49598h6e
-User's account ID: 7b71d2aa-dc0d-4179-96c0-27330587fb50
+profile_id: abc12345
+User's account ID: 123e4567-e89b-12d3-a456-426614174000
 Date of today: 2026-01-03
 
 You are a data analytics assistant...
