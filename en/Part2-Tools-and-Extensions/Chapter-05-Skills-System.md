@@ -258,7 +258,7 @@ For example, data analytics Preset:
         "Date of today: ${current_date}\n\n"
         "You are a data analytics assistant..."
     ),
-    "allowed_tools": ["processSchemaQuery"],
+    "allowed_tools": ["query_analytics"],
 }
 ```
 
@@ -333,8 +333,8 @@ roles/
 ├── presets.py              # General presets
 ├── ga4/
 │   └── analytics_agent.py  # GA4 specific
-├── ptengine/
-│   └── data_analytics.py   # Ptengine specific
+├── analytics/
+│   └── data_analytics.py   # Analytics vendor specific
 └── vendor/
     └── custom_client.py    # Customer customization (not committed)
 ```
@@ -350,7 +350,7 @@ except Exception:
     pass  # Silent fail if module doesn't exist
 
 try:
-    from .ptengine.data_analytics import DATA_ANALYTICS_PRESET
+    from .analytics.data_analytics import DATA_ANALYTICS_PRESET
     _PRESETS["data_analytics"] = DATA_ANALYTICS_PRESET
 except Exception:
     pass

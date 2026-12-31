@@ -258,7 +258,7 @@ def create_ga4_tool_functions(property_id: str, credentials_path: str):
         "Date of today: ${current_date}\n\n"
         "You are a data analytics assistant..."
     ),
-    "allowed_tools": ["processSchemaQuery"],
+    "allowed_tools": ["query_analytics"],
 }
 ```
 
@@ -333,8 +333,8 @@ roles/
 ├── presets.py              # 汎用プリセット
 ├── ga4/
 │   └── analytics_agent.py  # GA4 専用
-├── ptengine/
-│   └── data_analytics.py   # Ptengine 専用
+├── analytics/
+│   └── data_analytics.py   # 分析ベンダー専用
 └── vendor/
     └── custom_client.py    # クライアントカスタム（コミットしない）
 ```
@@ -350,7 +350,7 @@ except Exception:
     pass  # モジュールが存在しない場合はサイレントに失敗
 
 try:
-    from .ptengine.data_analytics import DATA_ANALYTICS_PRESET
+    from .analytics.data_analytics import DATA_ANALYTICS_PRESET
     _PRESETS["data_analytics"] = DATA_ANALYTICS_PRESET
 except Exception:
     pass

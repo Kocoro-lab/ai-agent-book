@@ -258,7 +258,7 @@ def create_ga4_tool_functions(property_id: str, credentials_path: str):
         "Date of today: ${current_date}\n\n"
         "You are a data analytics assistant..."
     ),
-    "allowed_tools": ["processSchemaQuery"],
+    "allowed_tools": ["query_analytics"],
 }
 ```
 
@@ -333,8 +333,8 @@ roles/
 ├── presets.py              # 通用预设
 ├── ga4/
 │   └── analytics_agent.py  # GA4 专用
-├── ptengine/
-│   └── data_analytics.py   # Ptengine 专用
+├── analytics/
+│   └── data_analytics.py   # 分析厂商专用
 └── vendor/
     └── custom_client.py    # 客户定制（不提交）
 ```
@@ -350,7 +350,7 @@ except Exception:
     pass  # 模块不存在时静默失败
 
 try:
-    from .ptengine.data_analytics import DATA_ANALYTICS_PRESET
+    from .analytics.data_analytics import DATA_ANALYTICS_PRESET
     _PRESETS["data_analytics"] = DATA_ANALYTICS_PRESET
 except Exception:
     pass
